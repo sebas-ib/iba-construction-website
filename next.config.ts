@@ -2,8 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  webpack(config) {
-    return config;
+  async redirects() {
+    return [
+      // The home page used to live at /home as well as /.
+      { source: "/home", destination: "/", permanent: true },
+    ];
   },
 };
 

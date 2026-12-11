@@ -1,6 +1,14 @@
+import { pageMetadata } from "@/lib/metadata";
 import "./services.css";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata = pageMetadata({
+  title: "Construction & Remodeling Services in San Diego",
+  description:
+    "New home construction, room additions, kitchen and bathroom remodeling, and water damage repairs across San Diego, from design and permits to final finishes.",
+  path: "/services",
+});
 
 export default function Services() {
   return (

@@ -18,7 +18,7 @@ function Navbar() {
         <Link href="/">
           <Image
             src="/assets/icons/iba-logo-cropped.png"
-            alt="Our team working on a site"
+            alt="IBA Construction home"
             className={`${styles.logoImage}`}
             width={200}
             height={60}
@@ -30,7 +30,7 @@ function Navbar() {
       {/* Desktop Navigation Links */}
       <ul className={`${styles.navLinks} ${styles.desktopNavLinks}`}>
         <li>
-          <Link href="/home">HOME</Link>
+          <Link href="/">HOME</Link>
         </li>
         <li>
           <Link href="/about">ABOUT</Link>
@@ -70,7 +70,7 @@ function Navbar() {
             }`}
           >
             <li>
-              <Link href="/home" onClick={toggleMenu}>
+              <Link href="/" onClick={toggleMenu}>
                 HOME
               </Link>
             </li>

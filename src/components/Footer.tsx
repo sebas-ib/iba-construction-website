@@ -21,7 +21,7 @@ function Footer() {
         {/* Quick Links */}
         <div className={styles["footer-section"]}>
           <nav className={styles["nav-links"]}>
-            <Link href="/home">Home</Link>
+            <Link href="/">Home</Link>
             <Link href="/about">About</Link>
             <Link href="/services">Services</Link>
             <Link href="/gallery">Gallery</Link>

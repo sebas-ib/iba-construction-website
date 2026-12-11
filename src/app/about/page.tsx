@@ -1,6 +1,14 @@
+import { pageMetadata } from "@/lib/metadata";
 import "./about.css";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "Meet IBA Construction, a licensed and insured San Diego general contractor known for quality craftsmanship, integrity and client-focused service.",
+  path: "/about",
+});
 
 export default function About() {
   return (
