@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 
-import "../legal-pages.css";
+import styles from "../legal.module.css";
 
 export const metadata = pageMetadata({
   title: "Terms of Service",
@@ -12,24 +12,24 @@ export const metadata = pageMetadata({
 
 export default function TermsOfService() {
   return (
-    <div className="legal-page">
-      <div className="legal-hero">
+    <div className={styles.legalPage}>
+      <div className={styles.legalHero}>
         <Image
           src="/assets/pictures/night-picture.jpg"
           alt="Elegant modern home at dusk"
           fill
           priority
           sizes="100vw"
-          className="legal-hero-image"
+          className={styles.legalHeroImage}
         />
-        <div className="legal-title-card">
-          <p className="eyebrow">Terms of Service</p>
+        <div className={styles.legalTitleCard}>
+          <p className={styles.eyebrow}>Terms of Service</p>
           <h1>Know your rights and responsibilities when using our site.</h1>
           <p>Clear expectations that keep your experience smooth and secure.</p>
         </div>
       </div>
 
-      <div className="legal-content">
+      <div className={styles.legalContent}>
         <h2>Effective Date: March 28, 2025</h2>
 
         <h3>1. Use of the Website</h3>

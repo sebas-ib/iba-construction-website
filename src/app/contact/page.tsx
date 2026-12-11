@@ -1,5 +1,5 @@
 "use client";
-import "./contact.css";
+import styles from "./contact.module.css";
 import { FC, useState } from "react";
 import { useForm } from "react-hook-form";
 import { sendEmail } from "@/utils/send-email";
@@ -38,8 +38,8 @@ const Contact: FC = () => {
   };
 
   return (
-    <div className="page">
-      <div className="left-side">
+    <div className={styles.page}>
+      <div className={styles.leftSide}>
         <h1>Let&apos;s Get in Touch</h1>
         <p>
           Whether you have a question or a project idea, feel free to drop a
@@ -53,7 +53,7 @@ const Contact: FC = () => {
         {/* </p> */}
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="contact-form">
+      <form onSubmit={handleSubmit(onSubmit)} className={styles.contactForm}>
         <div>
           <label htmlFor="name">Name</label>
           <input
@@ -84,7 +84,7 @@ const Contact: FC = () => {
           ></textarea>
         </div>
 
-        <div className="hp-field" aria-hidden="true">
+        <div className={styles.hpField} aria-hidden="true">
           <label htmlFor="website">Website</label>
           <input
             type="text"
@@ -102,10 +102,10 @@ const Contact: FC = () => {
         </div>
 
         {status === "success" && (
-          <p className="success">Message sent successfully!</p>
+          <p className={styles.success}>Message sent successfully!</p>
         )}
         {status === "error" && (
-          <p className="error">{errorMessage}</p>
+          <p className={styles.error}>{errorMessage}</p>
         )}
       </form>
     </div>
