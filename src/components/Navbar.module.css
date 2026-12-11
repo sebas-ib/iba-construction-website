@@ -122,6 +122,15 @@
     gap: 10px;
     position: relative;
     z-index: 100;
+    /* reset default button styles */
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  .hamburgerIcon:focus-visible {
+    outline: 2px solid black;
+    outline-offset: 6px;
   }
 
   .hamburgerIcon span {
@@ -165,7 +174,12 @@
     height: 100vh;
     width: 100%;
     background: rgb(255, 255, 255);
-    transition: right 500ms ease-in-out;
+    /* Hidden (not just off screen) while closed, so keyboard users can't tab
+       into invisible links. Visibility switches after the slide-out ends. */
+    visibility: hidden;
+    transition:
+      right 500ms ease-in-out,
+      visibility 0s 500ms;
     padding-top: 5%;
     list-style: none;
     text-align: center;
@@ -173,6 +187,8 @@
 
   .hamburgerLinks.open {
     right: 0;
+    visibility: visible;
+    transition: right 500ms ease-in-out;
   }
 
   .hamburgerLinks li {

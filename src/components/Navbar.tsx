@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Navbar.module.css";
@@ -12,6 +12,16 @@ function Navbar() {
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
+
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
 
   return (
     <nav className={styles.nav}>
@@ -44,18 +54,23 @@ function Navbar() {
 
         {/* Hamburger Menu */}
         <div className={styles.hamburgerMenu}>
-          <div
+          <button
+            type="button"
             className={`${styles.hamburgerIcon} ${
               isMenuOpen ? styles.open : ""
             }`}
             onClick={toggleMenu}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
           <ul
+            id="mobile-menu"
             className={`${styles.hamburgerLinks} ${
               isMenuOpen ? styles.open : ""
             }`}
