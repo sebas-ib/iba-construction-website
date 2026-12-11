@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import "./about.css";
+import styles from "./about.module.css";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,9 +12,9 @@ export const metadata = pageMetadata({
 
 export default function About() {
   return (
-    <div className="about">
+    <div>
       {/* Hero Section — as-is */}
-      <div className="hero-section">
+      <div className={styles.heroSection}>
         <Image
           src="/assets/pictures/new_construction.jpg"
           alt="New construction framing"
@@ -23,8 +23,8 @@ export default function About() {
           priority
         />
 
-        <div className="title-card">
-          <h1 className="header">About Us</h1>
+        <div className={styles.titleCard}>
+          <h1 className={styles.header}>About Us</h1>
           <p>
             We are a team of skilled professionals dedicated to providing
             top-quality construction services.
@@ -33,11 +33,11 @@ export default function About() {
       </div>
 
       {/* Our Story */}
-      <div className="our-story">
+      <div className={styles.ourStory}>
         <h4>Our Story</h4>
         <h1>Who We Are</h1>
-        <div className="story-container">
-          <div className="left-side">
+        <div className={styles.storyContainer}>
+          <div className={styles.leftSide}>
             <p>
               IBA Construction was founded with a commitment to delivering
               high-quality, dependable construction services that truly make a
@@ -49,11 +49,11 @@ export default function About() {
               their own.
             </p>
           </div>
-          <div className="right-side">
+          <div className={styles.rightSide}>
             <Image
               src="/assets/pictures/outdoor_painting.jpeg"
               alt="Exterior painting in progress"
-              className="section-image"
+              className={styles.sectionImage}
               width={1200}
               height={800}
             />
@@ -62,27 +62,27 @@ export default function About() {
       </div>
 
       {/* Our Values */}
-      <div className="our-values">
+      <div className={styles.ourValues}>
         <h4>Our Values</h4>
         <h1>What We Stand For</h1>
-        <div className="our-values-box">
-          <div className="values-container">
-            <div className="value-item">
+        <div className={styles.ourValuesBox}>
+          <div className={styles.valuesContainer}>
+            <div className={styles.valueItem}>
               <Image
                 src="/assets/icons/integrity.png"
                 alt="Integrity"
-                className="icon-image"
+                className={styles.iconImage}
                 width={80}
                 height={80}
               />
               <h4>Integrity</h4>
               <p>We maintain honesty and transparency in everything we do.</p>
             </div>
-            <div className="value-item">
+            <div className={styles.valueItem}>
               <Image
                 src="/assets/icons/quality.png"
                 alt="Quality"
-                className="icon-image"
+                className={styles.iconImage}
                 width={80}
                 height={80}
               />
@@ -92,11 +92,11 @@ export default function About() {
                 craftsmanship.
               </p>
             </div>
-            <div className="value-item">
+            <div className={styles.valueItem}>
               <Image
                 src="/assets/icons/satisfaction.png"
                 alt="Customer Satisfaction"
-                className="icon-image"
+                className={styles.iconImage}
                 width={80}
                 height={80}
               />
@@ -111,13 +111,13 @@ export default function About() {
       </div>
 
       {/* Contact CTA */}
-      <div className="contact-section">
+      <div className={styles.contactSection}>
         <h1>Contact Us</h1>
         <p>
           Interested in working with us? We&apos;d love to hear from you. Get in
           touch with us today, and let&apos;s build something great together!
         </p>
-        <div className="contact-button">
+        <div className={styles.contactButton}>
           <Link href="/contact">Get in Touch</Link>
         </div>
       </div>

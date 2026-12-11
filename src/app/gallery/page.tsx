@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import "./gallery.css";
+import styles from "./gallery.module.css";
 
 // Group images into sets of [big, small1, small2]
 function chunkImages(images: string[]) {
@@ -47,27 +47,27 @@ export default function Gallery() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <div className="main-container">
-      <h1 className="heading">Our Work</h1>
+    <div className={styles.mainContainer}>
+      <h1 className={styles.heading}>Our Work</h1>
 
       {Object.entries(categorizedImages).map(([category, images]) => {
         const chunks = chunkImages(images);
 
         return (
-          <div className="category-block" key={category}>
-            <h1 className="category-block-title">{category}</h1>
-            <div className="scroll-row">
+          <div className={styles.categoryBlock} key={category}>
+            <h1 className={styles.categoryBlockTitle}>{category}</h1>
+            <div className={styles.scrollRow}>
               {chunks.map((chunk, i) => (
-                <div className="image-section" key={i}>
+                <div className={styles.imageSection} key={i}>
                   <Image
                     src={chunk[0]}
                     alt={`${category} ${i + 1}.1`}
-                    className="big-image"
+                    className={styles.bigImage}
                     onClick={() => setSelectedImage(chunk[0])}
                     width={1200}
                     height={900}
                   />
-                  <div className="right-column">
+                  <div className={styles.rightColumn}>
                     {chunk[1] && (
                       <Image
                         src={chunk[1]}
@@ -95,10 +95,10 @@ export default function Gallery() {
       })}
 
       {selectedImage && (
-        <div className="modal" onClick={() => setSelectedImage(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <div className={styles.modal} onClick={() => setSelectedImage(null)}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
             <button
-              className="close-button"
+              className={styles.closeButton}
               aria-label="Close full-size view"
               onClick={() => setSelectedImage(null)}
             >
@@ -107,7 +107,7 @@ export default function Gallery() {
             <Image
               src={selectedImage}
               alt="Full size preview"
-              className="modal-image"
+              className={styles.modalImage}
               width={1600}
               height={1200}
               sizes="90vw"

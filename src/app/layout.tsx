@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
+import { Montserrat } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 import "@/app/globals.css";
+
+// Self-hosted by Next.js at build time: no request to Google Fonts from the
+// visitor's browser, and no flash of fallback text while the font loads.
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["100", "300", "400", "500", "700", "900"],
+  display: "swap",
+  variable: "--font-montserrat",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -63,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={montserrat.variable}>
       <body>
         <script
           type="application/ld+json"

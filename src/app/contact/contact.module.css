@@ -7,39 +7,39 @@
   height: 70vh;
 }
 
-.left-side {
+.leftSide {
   padding-left: 5%;
   text-align: left;
   width: 50%;
   /* border: 2px solid black; */
 }
 
-.left-side h1 {
+.leftSide h1 {
   font-size: 2.5rem;
   font-weight: 400;
   margin-bottom: 30px;
 }
 
-.left-side p {
+.leftSide p {
   color: #555;
   line-height: 1.6;
   margin-top: 20px;
   font-size: 16px;
 }
 
-.left-side a {
+.leftSide a {
   color: #999;
   text-decoration: none;
   font-weight: 300;
   transition: color 0.3s ease;
 }
 
-.left-side a:hover {
+.leftSide a:hover {
   color: #333;
   text-decoration: underline;
 }
 
-.contact-form {
+.contactForm {
   padding-right: 5%;
   margin: 0 auto;
   padding: 20px;
@@ -48,19 +48,19 @@
   /* border: 2px solid black; */
 }
 
-.contact-form div {
+.contactForm div {
   width: 100%;
   margin-bottom: 16px;
 }
 
-.contact-form label {
+.contactForm label {
   display: block;
   margin-bottom: 6px;
   font-weight: 300;
 }
 
-.contact-form input,
-.contact-form textarea {
+.contactForm input,
+.contactForm textarea {
   width: 100%;
   padding: 8px 12px;
   font-size: 14px;
@@ -69,17 +69,17 @@
   box-sizing: border-box;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
+.contactForm input:focus,
+.contactForm textarea:focus {
   outline: none;
   border-color: #333;
 }
 
-.contact-form textarea {
+.contactForm textarea {
   resize: vertical;
 }
 
-.contact-form button {
+.contactForm button {
   background-color: white;
   width: 100%;
   padding: 10px 16px;
@@ -91,7 +91,7 @@
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.contact-form button:hover {
+.contactForm button:hover {
   background-color: #333;
   color: white;
 }
@@ -117,19 +117,19 @@
     padding: 20px;
   }
 
-  .left-side,
-  .contact-form {
+  .leftSide,
+  .contactForm {
     width: 100%;
     padding: 0;
   }
 
-  .contact-form {
+  .contactForm {
     padding-top: 20px;
   }
 }
 
 /* Spam-trap field: kept off screen so people never see or fill it */
-.contact-form .hp-field {
+.contactForm .hpField {
   position: absolute;
   left: -10000px;
   width: 1px;
@@ -137,7 +137,7 @@
   overflow: hidden;
 }
 
-.contact-form button:disabled {
+.contactForm button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }

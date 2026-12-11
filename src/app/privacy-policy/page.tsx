@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
-import "../legal-pages.css";
+import styles from "../legal.module.css";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -11,24 +11,24 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPolicy() {
   return (
-    <div className="legal-page">
-      <div className="legal-hero">
+    <div className={styles.legalPage}>
+      <div className={styles.legalHero}>
         <Image
           src="/assets/pictures/living_room.jpg"
           alt="Sunlit living room interior"
           fill
           priority
           sizes="100vw"
-          className="legal-hero-image"
+          className={styles.legalHeroImage}
         />
-        <div className="legal-title-card">
-          <p className="eyebrow">Privacy Policy</p>
+        <div className={styles.legalTitleCard}>
+          <p className={styles.eyebrow}>Privacy Policy</p>
           <h1>How we protect and respect your personal information.</h1>
           <p>Transparent data practices you can trust.</p>
         </div>
       </div>
 
-      <div className="legal-content">
+      <div className={styles.legalContent}>
         <h2>Effective Date: March 28, 2025</h2>
 
         <h3>1. Information We Collect</h3>

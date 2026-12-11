@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import "./services.css";
+import styles from "./services.module.css";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,9 +12,9 @@ export const metadata = pageMetadata({
 
 export default function Services() {
   return (
-    <div className="services-page">
+    <div className={styles.servicesPage}>
       {/* Hero Section */}
-      <div className="hero-section">
+      <div className={styles.heroSection}>
         <Image
           src="/assets/pictures/pp-home.jpg"
           alt="Modern home build"
@@ -22,8 +22,8 @@ export default function Services() {
           height={1080}
           priority
         />
-        <div className="title-card">
-          <h1 className="header">Our Services</h1>
+        <div className={styles.titleCard}>
+          <h1 className={styles.header}>Our Services</h1>
           <p>
             We offer a full range of professional construction services tailored
             to meet your unique vision and needs.
@@ -32,10 +32,10 @@ export default function Services() {
       </div>
 
       {/* Service Sections */}
-      <div className="services-wrapper">
+      <div className={styles.servicesWrapper}>
         {/* New Construction */}
-        <div className="service-block" id="new-construction">
-          <div className="service-text">
+        <div className={`${styles.serviceBlock} ${styles.shaded}`} id="new-construction">
+          <div className={styles.serviceText}>
             <h2>New Construction</h2>
             <p>
               <i>
@@ -57,7 +57,7 @@ export default function Services() {
               <i>Start your dream home with a team you can trust.</i>
             </p>
           </div>
-          <div className="service-image">
+          <div className={styles.serviceImage}>
             <Image
               src="/assets/pictures/construction.jpg"
               alt="New construction"
@@ -68,8 +68,8 @@ export default function Services() {
         </div>
 
         {/* Additions */}
-        <div className="service-block reverse" id="additions">
-          <div className="service-text">
+        <div className={`${styles.serviceBlock} ${styles.reverse}`} id="additions">
+          <div className={styles.serviceText}>
             <h2>Additions</h2>
             <p>
               <i>Expand your space without compromising style or structure.</i>
@@ -86,7 +86,7 @@ export default function Services() {
               <i>Let’s make your home work harder for your lifestyle.</i>
             </p>
           </div>
-          <div className="service-image">
+          <div className={styles.serviceImage}>
             <Image
               src="/assets/pictures/living_room2.jpg"
               alt="Home addition"
@@ -97,8 +97,8 @@ export default function Services() {
         </div>
 
         {/* Remodeling */}
-        <div className="service-block" id="remodeling">
-          <div className="service-text">
+        <div className={`${styles.serviceBlock} ${styles.shaded}`} id="remodeling">
+          <div className={styles.serviceText}>
             <h2>Remodeling</h2>
             <p>
               <i>
@@ -119,7 +119,7 @@ export default function Services() {
               <i>Turn the house you have into the home you love.</i>
             </p>
           </div>
-          <div className="service-image">
+          <div className={styles.serviceImage}>
             <Image
               src="/assets/pictures/kitchen.jpg"
               alt="Remodeling"
@@ -130,8 +130,8 @@ export default function Services() {
         </div>
 
         {/* Water Damage Repairs */}
-        <div className="service-block reverse" id="water-damage-repairs">
-          <div className="service-text">
+        <div className={`${styles.serviceBlock} ${styles.reverse}`} id="water-damage-repairs">
+          <div className={styles.serviceText}>
             <h2>Water Damage Repairs</h2>
             <p>
               <i>
@@ -151,7 +151,7 @@ export default function Services() {
               <i>Don&apos;t just repair damage—rebuild with confidence.</i>
             </p>
           </div>
-          <div className="service-image">
+          <div className={styles.serviceImage}>
             <Image
               src="/assets/pictures/water-damage.jpg"
               alt="Water damage repairs"
@@ -162,13 +162,13 @@ export default function Services() {
         </div>
       </div>
       {/* Contact CTA */}
-      <div className="contact-section">
+      <div className={styles.contactSection}>
         <h1>Contact Us</h1>
         <p>
           Interested in working with us? We&apos;d love to hear from you. Get in
           touch with us today, and let&apos;s build something great together!
         </p>
-        <div className="contact-button">
+        <div className={styles.contactButton}>
           <Link href="/contact">Get in Touch</Link>
         </div>
       </div>
