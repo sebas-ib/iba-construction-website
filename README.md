@@ -2,11 +2,11 @@
 
 Marketing site for IBA Construction, a licensed general contractor in San Diego. It has home, about, services, gallery and contact pages, plus a privacy policy and terms of service. The contact form emails each message to the business's Gmail inbox.
 
-Built with [Next.js](https://nextjs.org) 15 (App Router), React 19, TypeScript and CSS Modules.
+Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript and CSS Modules.
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org) 20 or newer. On a Mac with Homebrew:
+You need [Node.js](https://nodejs.org) 20.19 or newer. On a Mac with Homebrew:
 
 ```bash
 brew install node
@@ -57,9 +57,9 @@ To create a Gmail App Password: turn on 2-Step Verification for the Google accou
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the development server at http://localhost:3000. |
-| `npm run build` | Builds the production site (also type-checks and lints). |
+| `npm run build` | Builds the production site and type-checks it. It doesn't lint; run `npm run lint` for that. |
 | `npm start` | Serves the production build. Run `npm run build` first. |
-| `npm run lint` | Checks the code with ESLint. |
+| `npm run lint` | Checks the code with ESLint (`eslint .`). |
 
 ## Editing content
 
