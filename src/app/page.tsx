@@ -1,6 +1,8 @@
 import styles from "./home.module.css";
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
+import Hero from "@/components/Hero";
+import { services } from "@/lib/services";
 import Link from "next/link";
 
 export const metadata = pageMetadata({
@@ -14,83 +16,33 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <div>
-      <div className={styles.heroSection}>
-        <Image
-          src="/assets/pictures/living_room.jpg"
-          alt="Living room"
-          width={1920}
-          height={1080}
-          priority
-        />
-
-        <div className={styles.titleCard}>
-          <h1 className={styles.header}>Excellence in Every Build</h1>
-          <p>
-            Innovative designs, meticulous craftsmanship, and unmatched quality.
-          </p>
-        </div>
-      </div>
+      <Hero
+        image="/assets/pictures/living_room.jpg"
+        alt="Living room"
+        title="Excellence in Every Build"
+        text="Innovative designs, meticulous craftsmanship, and unmatched quality."
+      />
 
       <div className={styles.services}>
         <h4>What We Do?</h4>
         <h1>Our Services</h1>
 
         <div className={styles.serviceContainer}>
-          <div className={styles.serviceItem}>
-            <Image
-              src="/assets/pictures/night-picture.jpg"
-              alt="New Construction"
-              className={styles.serviceImg}
-              width={1200}
-              height={800}
-            />
-            <div className={styles.serviceInfo}>
-              <h4>New Construction</h4>
-              <p>Building your dream from the ground up.</p>
+          {services.map((service) => (
+            <div className={styles.serviceItem} key={service.id}>
+              <Image
+                src={service.homeImage.src}
+                alt={service.homeImage.alt}
+                className={styles.serviceImg}
+                width={1200}
+                height={800}
+              />
+              <div className={styles.serviceInfo}>
+                <h4>{service.title}</h4>
+                <p>{service.summary}</p>
+              </div>
             </div>
-          </div>
-
-          <div className={styles.serviceItem}>
-            <Image
-              src="/assets/pictures/remodeling.jpg"
-              alt="Additions"
-              className={styles.serviceImg}
-              width={1200}
-              height={800}
-            />
-            <div className={styles.serviceInfo}>
-              <h4>Additions</h4>
-              <p>Expanding your space to meet your growing needs.</p>
-            </div>
-          </div>
-
-          <div className={styles.serviceItem}>
-            <Image
-              src="/assets/pictures/outdoor_remodeling.jpeg"
-              alt="Remodeling"
-              className={styles.serviceImg}
-              width={1200}
-              height={800}
-            />
-            <div className={styles.serviceInfo}>
-              <h4>Remodeling</h4>
-              <p>Updating and refreshing your existing space.</p>
-            </div>
-          </div>
-
-          <div className={styles.serviceItem}>
-            <Image
-              src="/assets/pictures/water-damage.jpg"
-              alt="Water Damage Repairs"
-              className={styles.serviceImg}
-              width={1200}
-              height={800}
-            />
-            <div className={styles.serviceInfo}>
-              <h4>Water Damage Repairs</h4>
-              <p>Restoring your property after water damage.</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 

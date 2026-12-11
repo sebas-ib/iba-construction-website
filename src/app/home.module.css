@@ -1,43 +1,3 @@
-.heroSection {
-  display: flex;
-  max-width: 100%;
-  height: auto;
-  overflow: hidden;
-  position: relative;
-}
-
-.heroSection img {
-  width: 90%;
-  margin-left: 5%;
-  height: 80vh;
-  object-fit: cover;
-}
-
-.titleCard {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 75%;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  padding: 50px;
-  text-align: left;
-}
-
-.titleCard p {
-  color: #444;
-}
-
-.header {
-  font-size: 2.5rem;
-  font-weight: 400;
-  color: #222;
-  padding-bottom: 0.5rem;
-  margin-bottom: 0.5rem;
-  border-bottom: 1.5px solid black;
-}
-
 .services {
   margin-top: 10vh;
   display: flex;
@@ -204,11 +164,6 @@
     max-height: 500px;
     object-fit: contain;
     transition: transform 0.3s ease-in-out;
-  }
-
-  .titleCard {
-    width: 90%;
-    padding: 20px;
   }
 
   .buildSection {
