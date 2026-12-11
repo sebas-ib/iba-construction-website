@@ -1,6 +1,7 @@
 import styles from "./Footer.module.css";
 import Link from "next/link";
 import { navLinks } from "@/lib/nav";
+import { site } from "@/lib/site";
 
 function Footer() {
   return (
@@ -9,7 +10,6 @@ function Footer() {
         {/* Business Info */}
         <div className={styles["footer-section"]}>
           <p>IBA Construction</p>
-          {/* <p>1234 Main Street, San Diego, CA</p> */}
           <p>
             <a href="tel:+18585278989">(858) 527-8989</a> |{" "}
             <a href="mailto:ibaconstruction23@gmail.com">
@@ -32,18 +32,12 @@ function Footer() {
 
         {/* Social Media */}
         <div className={styles["footer-section"]}>
-          {/* <a href="https://facebook.com" aria-label="Facebook">
-            Facebook
-          </a> */}
           <a
-            href="https://www.instagram.com/construction.iba?igsh=NTc4MTIwNjQ2YQ=="
+            href={site.instagram}
             aria-label="Instagram"
           >
             Instagram
           </a>
-          {/* <a href="https://linkedin.com" aria-label="LinkedIn">
-            LinkedIn
-          </a> */}
         </div>
       </div>
 
