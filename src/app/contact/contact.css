@@ -127,3 +127,17 @@
     padding-top: 20px;
   }
 }
+
+/* Spam-trap field: kept off screen so people never see or fill it */
+.contact-form .hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
