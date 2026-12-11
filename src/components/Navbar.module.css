@@ -165,10 +165,27 @@
     opacity: 0;
   }
 
+  /* Full-screen frame that clips the off-screen menu. Without it, the closed
+     menu (parked at right: -100%) counts as page width and phones zoom the
+     whole site out to fit it. Clicks pass through it to the page.
+     The nav's backdrop-filter makes the nav (not the screen) the frame for
+     fixed children, so the size is set explicitly: `inset: 0` would shrink
+     the panel to the nav's height and cut the open menu off. */
+  .menuPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
   .hamburgerLinks {
     display: flex;
     flex-direction: column;
-    position: fixed;
+    position: absolute;
+    pointer-events: auto;
     top: 0;
     right: -100%;
     height: 100vh;
