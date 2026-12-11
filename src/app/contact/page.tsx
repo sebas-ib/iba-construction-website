@@ -8,14 +8,19 @@ export type FormData = {
   name: string;
   email: string;
   message: string;
+  // Spam trap: hidden from people, bots tend to fill it in.
+  website?: string;
 };
 
 const Contact: FC = () => {
   const { register, handleSubmit, reset } = useForm<FormData>();
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const onSubmit = async (data: FormData) => {
-    setStatus("idle");
+    setStatus("sending");
 
     try {
       await sendEmail(data);
@@ -23,8 +28,12 @@ const Contact: FC = () => {
       reset();
     } catch (error) {
       console.error("Error sending email:", error);
+      setErrorMessage(
+        error instanceof Error && error.message
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
       setStatus("error");
-    } finally {
     }
   };
 
@@ -75,15 +84,28 @@ const Contact: FC = () => {
           ></textarea>
         </div>
 
+        <div className="hp-field" aria-hidden="true">
+          <label htmlFor="website">Website</label>
+          <input
+            type="text"
+            id="website"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register("website")}
+          />
+        </div>
+
         <div>
-          <button type="submit">Submit</button>
+          <button type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "Sending..." : "Submit"}
+          </button>
         </div>
 
         {status === "success" && (
           <p className="success">Message sent successfully!</p>
         )}
         {status === "error" && (
-          <p className="error">Something went wrong. Please try again.</p>
+          <p className="error">{errorMessage}</p>
         )}
       </form>
     </div>

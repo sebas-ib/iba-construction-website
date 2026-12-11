@@ -10,7 +10,7 @@ function Footer() {
           <p>IBA Construction</p>
           {/* <p>1234 Main Street, San Diego, CA</p> */}
           <p>
-            <a href="tel:+8585278989">(858) 527-8989</a> |{" "}
+            <a href="tel:+18585278989">(858) 527-8989</a> |{" "}
             <a href="mailto:ibaconstruction23@gmail.com">
               ibaconstruction23@gmail.com
             </a>
