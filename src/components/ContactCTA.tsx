@@ -15,7 +15,7 @@ export default function ContactCTA({
 }: ContactCTAProps) {
   return (
     <div className={styles.section}>
-      <h1>{title}</h1>
+      <h2>{title}</h2>
       <p>{text}</p>
       <div className={styles.button}>
         <Link href="/contact">{buttonLabel}</Link>

@@ -69,20 +69,24 @@ function Navbar() {
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
           </button>
-          <ul
-            id="mobile-menu"
-            className={`${styles.hamburgerLinks} ${
-              isMenuOpen ? styles.open : ""
-            }`}
-          >
-            {navLinks.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href} onClick={toggleMenu}>
-                  {label.toUpperCase()}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* The panel clips the menu while it waits off screen, so it
+              doesn't make the page wider than the phone's screen. */}
+          <div className={styles.menuPanel}>
+            <ul
+              id="mobile-menu"
+              className={`${styles.hamburgerLinks} ${
+                isMenuOpen ? styles.open : ""
+              }`}
+            >
+              {navLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} onClick={toggleMenu}>
+                    {label.toUpperCase()}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </nav>

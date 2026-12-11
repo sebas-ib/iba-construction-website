@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
-import { galleryCategories, type GalleryPhoto } from "@/lib/gallery";
+import { galleryCategories } from "@/lib/gallery";
+import ContactCTA from "@/components/ContactCTA";
 import { LightboxPhoto, LightboxProvider } from "./Lightbox";
 import styles from "./gallery.module.css";
 
@@ -10,45 +11,69 @@ export const metadata = pageMetadata({
   path: "/gallery",
 });
 
-// Group photos into sets of [big, small, small].
-function chunk(photos: GalleryPhoto[]) {
-  const sets: GalleryPhoto[][] = [];
-  for (let i = 0; i < photos.length; i += 3) sets.push(photos.slice(i, i + 3));
-  return sets;
-}
+// Image widths the browser should pick from, matching the grid in
+// gallery.module.css: the featured photo spans two of three columns on wide
+// screens and the full width on phones; the rest span one column.
+const FEATURED_SIZES = "(max-width: 700px) 100vw, (max-width: 1400px) 62vw, 860px";
+const TILE_SIZES = "(max-width: 700px) 50vw, (max-width: 1400px) 31vw, 430px";
 
 export default function Gallery() {
   return (
-    <LightboxProvider>
-      <div className={styles.mainContainer}>
-        <h1 className={styles.heading}>Our Work</h1>
+    <div className={styles.page}>
+      <header className={styles.intro}>
+        <h1>Our Work</h1>
+        <p>
+          A look at recent kitchen, bathroom and living room projects across San
+          Diego. Select any photo to see it full size.
+        </p>
+        <nav className={styles.categoryLinks} aria-label="Gallery categories">
+          {galleryCategories.map(({ id, name, photos }) => (
+            <a key={id} href={`#${id}`}>
+              {name}
+              <span className={styles.count}>{photos.length}</span>
+            </a>
+          ))}
+        </nav>
+      </header>
 
-        {galleryCategories.map(({ name, photos }) => (
-          <div className={styles.categoryBlock} key={name}>
-            <h1 className={styles.categoryBlockTitle}>{name}</h1>
-            <div className={styles.scrollRow}>
-              {chunk(photos).map(([big, small1, small2]) => (
-                <div className={styles.imageSection} key={big.src}>
-                  <LightboxPhoto
-                    photo={big}
-                    className={styles.bigImage}
-                    width={1200}
-                    height={900}
-                  />
-                  <div className={styles.rightColumn}>
-                    {small1 && (
-                      <LightboxPhoto photo={small1} width={600} height={450} />
-                    )}
-                    {small2 && (
-                      <LightboxPhoto photo={small2} width={600} height={450} />
-                    )}
-                  </div>
-                </div>
+      <LightboxProvider categories={galleryCategories}>
+        {galleryCategories.map(({ id, name, photos }, categoryIndex) => (
+          <section
+            key={id}
+            id={id}
+            className={styles.category}
+            aria-labelledby={`${id}-heading`}
+          >
+            <h2 id={`${id}-heading`}>
+              {name}
+              <span className={styles.photoCount}>
+                {photos.length} photos
+              </span>
+            </h2>
+            <div className={styles.grid}>
+              {photos.map((photo, photoIndex) => (
+                <LightboxPhoto
+                  key={photo.src}
+                  photo={photo}
+                  categoryIndex={categoryIndex}
+                  photoIndex={photoIndex}
+                  className={
+                    photoIndex === 0
+                      ? `${styles.tile} ${styles.featured}`
+                      : styles.tile
+                  }
+                  sizes={photoIndex === 0 ? FEATURED_SIZES : TILE_SIZES}
+                />
               ))}
             </div>
-          </div>
+          </section>
         ))}
-      </div>
-    </LightboxProvider>
+      </LightboxProvider>
+
+      <ContactCTA
+        title="Have a project in mind?"
+        text="Tell us what you're planning and we'll get back to you to talk it through."
+      />
+    </div>
   );
 }

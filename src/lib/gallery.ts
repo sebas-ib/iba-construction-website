@@ -1,11 +1,19 @@
-// Gallery photos, grouped by room. Each category shows its photos in sets of
-// three (one large, two small). The alt text describes what's in the photo
-// for screen readers and search engines.
+// Gallery photos, grouped by room. The first photo in each category is shown
+// large. The alt text describes what's in the photo for screen readers and
+// search engines, and doubles as the caption in the full-size view.
 
 export type GalleryPhoto = { src: string; alt: string };
 
-export const galleryCategories: { name: string; photos: GalleryPhoto[] }[] = [
+export type GalleryCategory = {
+  // Used for the page anchor, e.g. /gallery#kitchens
+  id: string;
+  name: string;
+  photos: GalleryPhoto[];
+};
+
+export const galleryCategories: GalleryCategory[] = [
   {
+    id: "kitchens",
     name: "Kitchens",
     photos: [
       {
@@ -23,6 +31,7 @@ export const galleryCategories: { name: string; photos: GalleryPhoto[] }[] = [
     ],
   },
   {
+    id: "living-rooms",
     name: "Living Rooms",
     photos: [
       {
@@ -40,6 +49,7 @@ export const galleryCategories: { name: string; photos: GalleryPhoto[] }[] = [
     ],
   },
   {
+    id: "bathrooms",
     name: "Bathrooms",
     photos: [
       {
