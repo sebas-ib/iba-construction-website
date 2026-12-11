@@ -1,5 +1,13 @@
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import "../legal-pages.css";
+
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
+  description:
+    "How IBA Construction collects, uses and protects the information you share through our website and contact form.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicy() {
   return (

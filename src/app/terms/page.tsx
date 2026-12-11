@@ -1,6 +1,14 @@
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 
 import "../legal-pages.css";
+
+export const metadata = pageMetadata({
+  title: "Terms of Service",
+  description:
+    "The terms that apply when you use the IBA Construction website.",
+  path: "/terms",
+});
 
 export default function TermsOfService() {
   return (
