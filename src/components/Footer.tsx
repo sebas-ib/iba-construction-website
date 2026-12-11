@@ -1,5 +1,6 @@
 import styles from "./Footer.module.css";
 import Link from "next/link";
+import { navLinks } from "@/lib/nav";
 
 function Footer() {
   return (
@@ -21,11 +22,11 @@ function Footer() {
         {/* Quick Links */}
         <div className={styles["footer-section"]}>
           <nav className={styles["nav-links"]}>
-            <Link href="/">Home</Link>
-            <Link href="/about">About</Link>
-            <Link href="/services">Services</Link>
-            <Link href="/gallery">Gallery</Link>
-            <Link href="/contact">Contact</Link>
+            {navLinks.map(({ href, label }) => (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
+            ))}
           </nav>
         </div>
 

@@ -1,7 +1,8 @@
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./about.module.css";
 import Image from "next/image";
-import Link from "next/link";
+import Hero from "@/components/Hero";
+import ContactCTA from "@/components/ContactCTA";
 
 export const metadata = pageMetadata({
   title: "About Us",
@@ -13,24 +14,13 @@ export const metadata = pageMetadata({
 export default function About() {
   return (
     <div>
-      {/* Hero Section — as-is */}
-      <div className={styles.heroSection}>
-        <Image
-          src="/assets/pictures/new_construction.jpg"
-          alt="New construction framing"
-          width={1920}
-          height={1080}
-          priority
-        />
-
-        <div className={styles.titleCard}>
-          <h1 className={styles.header}>About Us</h1>
-          <p>
-            We are a team of skilled professionals dedicated to providing
-            top-quality construction services.
-          </p>
-        </div>
-      </div>
+      {/* Hero Section */}
+      <Hero
+        image="/assets/pictures/new_construction.jpg"
+        alt="New construction framing"
+        title="About Us"
+        text="We are a team of skilled professionals dedicated to providing top-quality construction services."
+      />
 
       {/* Our Story */}
       <div className={styles.ourStory}>
@@ -111,16 +101,7 @@ export default function About() {
       </div>
 
       {/* Contact CTA */}
-      <div className={styles.contactSection}>
-        <h1>Contact Us</h1>
-        <p>
-          Interested in working with us? We&apos;d love to hear from you. Get in
-          touch with us today, and let&apos;s build something great together!
-        </p>
-        <div className={styles.contactButton}>
-          <Link href="/contact">Get in Touch</Link>
-        </div>
-      </div>
+      <ContactCTA />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Navbar.module.css";
+import { navLinks } from "@/lib/nav";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,21 +30,11 @@ function Navbar() {
 
       {/* Desktop Navigation Links */}
       <ul className={`${styles.navLinks} ${styles.desktopNavLinks}`}>
-        <li>
-          <Link href="/">HOME</Link>
-        </li>
-        <li>
-          <Link href="/about">ABOUT</Link>
-        </li>
-        <li>
-          <Link href="/services">SERVICES</Link>
-        </li>
-        <li>
-          <Link href="/gallery">GALLERY</Link>
-        </li>
-        <li>
-          <Link href="/contact">CONTACT</Link>
-        </li>
+        {navLinks.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href}>{label.toUpperCase()}</Link>
+          </li>
+        ))}
       </ul>
 
       <div className={styles.navRight}>
@@ -69,31 +60,13 @@ function Navbar() {
               isMenuOpen ? styles.open : ""
             }`}
           >
-            <li>
-              <Link href="/" onClick={toggleMenu}>
-                HOME
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" onClick={toggleMenu}>
-                ABOUT
-              </Link>
-            </li>
-            <li>
-              <Link href="/services" onClick={toggleMenu}>
-                SERVICES
-              </Link>
-            </li>
-            <li>
-              <Link href="/gallery" onClick={toggleMenu}>
-                GALLERY
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" onClick={toggleMenu}>
-                CONTACT
-              </Link>
-            </li>
+            {navLinks.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} onClick={toggleMenu}>
+                  {label.toUpperCase()}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
