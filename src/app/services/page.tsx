@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./services.module.css";
-import Image from "next/image";
 import Hero from "@/components/Hero";
+import MediaSplit from "@/components/MediaSplit";
 import ContactCTA from "@/components/ContactCTA";
 import { services } from "@/lib/services";
 
@@ -14,54 +14,36 @@ export const metadata = pageMetadata({
 
 export default function Services() {
   return (
-    <div className={styles.servicesPage}>
-      {/* Hero Section */}
+    <>
       <Hero
         image="/assets/pictures/pp-home.jpg"
-        alt="Modern home build"
+        alt="Modern two-story home with a landscaped patio"
         title="Our Services"
         text="We offer a full range of professional construction services tailored to meet your unique vision and needs."
-        className={styles.heroSpacing}
-        centerOnMobile
       />
 
-      {/* Service Sections */}
-      <div className={styles.servicesWrapper}>
-        {services.map((service, i) => {
-          // Sections alternate: image side flips, and every other one is shaded.
-          const classes = [
-            styles.serviceBlock,
-            i % 2 === 1 && styles.reverse,
-            i % 2 === 0 && styles.shaded,
-          ]
-            .filter(Boolean)
-            .join(" ");
-          return (
-            <div className={classes} id={service.id} key={service.id}>
-              <div className={styles.serviceText}>
-                <h2>{service.title}</h2>
-                <p>
-                  <i>{service.tagline}</i>
-                </p>
-                <p>{service.description}</p>
-                <p>
-                  <i>{service.closing}</i>
-                </p>
-              </div>
-              <div className={styles.serviceImage}>
-                <Image
-                  src={service.image.src}
-                  alt={service.image.alt}
-                  width={1400}
-                  height={900}
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      {/* Contact CTA */}
+      {services.map((service, i) => (
+        // Sections alternate: shaded background and photo side flip.
+        <section
+          key={service.id}
+          id={service.id}
+          className={`section ${i % 2 === 0 ? "section-shaded" : ""}`}
+        >
+          <div className="container">
+            <MediaSplit image={service.image} reverse={i % 2 === 1}>
+              <span className="eyebrow">
+                Service {String(i + 1).padStart(2, "0")}
+              </span>
+              <h2 className="section-title">{service.title}</h2>
+              <p className={styles.tagline}>{service.tagline}</p>
+              <p>{service.description}</p>
+              <p className={styles.closing}>{service.closing}</p>
+            </MediaSplit>
+          </div>
+        </section>
+      ))}
+
       <ContactCTA />
-    </div>
+    </>
   );
 }

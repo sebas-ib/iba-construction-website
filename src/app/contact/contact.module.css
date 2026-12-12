@@ -1,132 +1,108 @@
-.page {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  height: 70vh;
+.layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
 }
 
-.leftSide {
-  padding-left: 5%;
-  text-align: left;
-  width: 50%;
+.info .lead {
+  margin-top: 1rem;
 }
 
-.leftSide h1 {
-  font-size: 2.5rem;
-  font-weight: 400;
-  margin-bottom: 30px;
+/* Contact details list */
+.details {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.25rem;
 }
 
-.leftSide p {
-  color: #555;
-  line-height: 1.6;
-  margin-top: 20px;
-  font-size: 16px;
+.details dt {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
 }
 
-.leftSide a {
-  color: #999;
-  text-decoration: none;
-  font-weight: 300;
-  transition: color 0.3s ease;
+.details dd {
+  color: var(--ink);
+  font-size: var(--body);
 }
 
-.leftSide a:hover {
-  color: #333;
+.details a {
+  color: var(--ink);
   text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
 }
 
-.contactForm {
-  padding-right: 5%;
-  margin: 0 auto;
-  padding: 20px;
-  max-width: 1000px;
-  width: 100%;
+.details a:hover {
+  text-decoration-color: var(--ink);
 }
 
-.contactForm div {
-  width: 100%;
-  margin-bottom: 16px;
+/* Form */
+.formCard {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
 }
 
-.contactForm label {
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field label {
   display: block;
-  margin-bottom: 6px;
-  font-weight: 300;
+  margin-bottom: 0.4rem;
+  font-weight: 400;
+  color: var(--ink);
 }
 
-.contactForm input,
-.contactForm textarea {
+.field input,
+.field textarea {
   width: 100%;
-  padding: 8px 12px;
-  font-size: 14px;
-  border: 1px solid white;
-  border-bottom: 1px solid #aaa;
-  box-sizing: border-box;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
 }
 
-.contactForm input:focus,
-.contactForm textarea:focus {
-  outline: none;
-  border-color: #333;
-}
-
-.contactForm textarea {
+.field textarea {
   resize: vertical;
 }
 
-.contactForm button {
-  background-color: white;
-  width: 100%;
-  padding: 10px 16px;
-  color: #333;
-  font-size: 1.5rem;
-  font-weight: 200;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #999;
 }
 
-.contactForm button:hover {
-  background-color: #333;
-  color: white;
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.form button {
+  justify-self: start;
 }
 
 .success {
-  color: green;
-  text-align: center;
+  color: #1d6b34;
   font-weight: 400;
-  margin-top: 12px;
 }
 
 .error {
-  color: red;
-  text-align: center;
+  color: #b42318;
   font-weight: 400;
-  margin-top: 12px;
-}
-
-@media (max-width: 900px) {
-  .page {
-    flex-direction: column;
-    height: auto;
-    padding: 20px;
-  }
-
-  .leftSide,
-  .contactForm {
-    width: 100%;
-    padding: 0;
-  }
-
-  .contactForm {
-    padding-top: 20px;
-  }
 }
 
 /* Spam-trap field: kept off screen so people never see or fill it */
-.contactForm .hpField {
+.hpField {
   position: absolute;
   left: -10000px;
   width: 1px;
@@ -134,7 +110,12 @@
   overflow: hidden;
 }
 
-.contactForm button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form button {
+    justify-self: stretch;
+  }
 }

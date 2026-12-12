@@ -6,29 +6,22 @@ type HeroProps = {
   alt: string;
   title: string;
   text: string;
-  // Center the title card's text on small screens.
-  centerOnMobile?: boolean;
-  // Extra class for page-specific spacing.
-  className?: string;
+  // "large" for the home page, "compact" for every other page.
+  size?: "large" | "compact";
 };
 
-// Full-width photo with a frosted title card, used at the top of main pages.
+// Photo banner with a frosted title card, at the top of every page.
 export default function Hero({
   image,
   alt,
   title,
   text,
-  centerOnMobile = false,
-  className,
+  size = "compact",
 }: HeroProps) {
   return (
-    <div className={[styles.hero, className].filter(Boolean).join(" ")}>
-      <Image src={image} alt={alt} width={1920} height={1080} priority />
-      <div
-        className={[styles.card, centerOnMobile && styles.centerOnMobile]
-          .filter(Boolean)
-          .join(" ")}
-      >
+    <div className={`${styles.hero} ${styles[size]}`}>
+      <Image src={image} alt={alt} fill priority sizes="90vw" />
+      <div className={styles.card}>
         <h1 className={styles.title}>{title}</h1>
         <p>{text}</p>
       </div>

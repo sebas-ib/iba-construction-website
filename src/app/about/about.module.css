@@ -1,168 +1,41 @@
-.ourStory {
-  margin-top: 10vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 10vh;
-  padding-bottom: 10vh;
-  background-color: rgb(245, 245, 245);
-}
-.storyContainer {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 5rem;
-  width: 80%;
+.storyText {
+  margin-top: 1rem;
 }
 
-.leftSide {
-  width: 50%;
+/* Values */
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
 
-.leftSide p {
-  font-size: 2rem;
-}
-
-.rightSide {
-  width: 50%;
-}
-
-.rightSide img {
-  width: 100%;
-  height: 50vh;
-  max-width: 100%;
-  object-fit: cover;
-}
-
-.ourValues {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 10vh;
-  padding-bottom: 10vh;
-}
-
-.ourValuesBox {
-  display: flex;
-  flex-direction: row;
-}
-
-.ourStory h1,
-.ourValues h1,
-.teamSection h1 {
-  font-size: 2.5rem;
-  padding-bottom: 3rem;
-  font-weight: 400;
-}
-
-.ourStory p,
-.ourValues p {
-  font-size: 1.2rem;
-  color: #555;
-  line-height: 1.6;
+.value {
   text-align: center;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--line);
 }
 
-.valuesContainer {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 3rem 10rem;
+.icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 1.25rem;
 }
 
-.valueItem {
-  width: 300px;
-  text-align: center;
-}
-
-.valueItem h4 {
-  font-size: 1.5rem;
+.value h3 {
+  font-size: var(--h3);
   font-weight: 500;
-  margin-top: 1rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
 }
 
-.valueItem p {
-  color: #777;
+.value p {
+  color: var(--text);
+  font-size: 0.95rem;
 }
 
-.teamSection {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 10vh;
-  padding-bottom: 10vh;
-  background-color: rgb(245, 245, 245);
-}
-
-.teamContainer {
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
-  width: 75%;
-  gap: 2rem 2rem;
-}
-
-.teamMember {
-  text-align: center;
-  width: 250px;
-}
-
-.teamImg {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.teamMember h4 {
-  margin-top: 1rem;
-  font-size: 1.5rem;
-}
-
-.teamMember p {
-  color: #777;
-}
-
-.sectionImage {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  display: block;
-}
-
-.iconImage {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin-bottom: 1rem;
-}
-
-/* Responsive Design */
 @media (max-width: 900px) {
-  .storyContainer {
-    flex-direction: column;
-  }
-
-  .leftSide {
-    width: 100%;
-  }
-
-  .rightSide {
-    width: 90%;
-  }
-
-  .ourStory p,
-  .ourValues p {
-    font-size: 1rem;
-  }
-
-  .teamContainer {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .teamMember {
-    margin-bottom: 2rem;
+  .values {
+    grid-template-columns: 1fr;
   }
 }

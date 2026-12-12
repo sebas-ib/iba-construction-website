@@ -1,28 +1,7 @@
-.page {
-  /* room for the sticky navbar when jumping to a category */
-  --nav-offset: 12vh;
-}
-
-/* Intro */
-.intro {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 4rem 5% 2.5rem;
-  text-align: center;
-}
-
-.intro h1 {
-  font-size: 2.75rem;
-  font-weight: 400;
-  color: #222;
-  margin-bottom: 1rem;
-}
-
-.intro p {
-  max-width: 40rem;
-  margin: 0 auto;
-  color: #555;
-  line-height: 1.6;
+/* Intro section under the hero */
+.galleryIntro {
+  padding-top: var(--section-y);
+  padding-bottom: 0;
 }
 
 .categoryLinks {
@@ -30,29 +9,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.categoryLinks a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.1rem;
-  border: 1px solid #222;
-  border-radius: 40px;
-  color: #222;
-  text-decoration: none;
-  font-weight: 400;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.categoryLinks a:hover,
-.categoryLinks a:focus-visible {
-  background-color: rgb(75, 75, 75);
-  border-color: rgb(75, 75, 75);
-  color: #fff;
 }
 
 .count {
@@ -62,27 +18,26 @@
 
 /* Category sections */
 .category {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 2.5rem 5%;
-  scroll-margin-top: var(--nav-offset);
+  padding-block: calc(var(--section-y) / 2);
+  scroll-margin-top: var(--nav-height);
 }
 
-.category h2 {
+.category:last-of-type {
+  padding-bottom: var(--section-y);
+}
+
+.categoryHead {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  font-size: 2rem;
-  font-weight: 400;
-  color: #222;
   padding-bottom: 0.75rem;
   margin-bottom: 1.25rem;
-  border-bottom: 1.5px solid #222;
+  border-bottom: 1px solid var(--line);
 }
 
 .photoCount {
   font-size: 0.95rem;
-  color: #666;
+  color: var(--muted);
 }
 
 /* Photo grid: three columns, first photo spans two columns and two rows.
@@ -99,7 +54,7 @@
   overflow: hidden;
   padding: 0;
   border: 0;
-  background: rgb(235, 235, 235);
+  background: var(--line);
   cursor: zoom-in;
 }
 
@@ -130,7 +85,7 @@
 }
 
 .tile:focus-visible {
-  outline: 3px solid #222;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -233,18 +188,6 @@
 
 /* Phones: two columns, featured photo full width */
 @media (max-width: 700px) {
-  .intro {
-    padding-top: 2.5rem;
-  }
-
-  .intro h1 {
-    font-size: 2.25rem;
-  }
-
-  .category h2 {
-    font-size: 1.6rem;
-  }
-
   .grid {
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: 38vw;
@@ -286,8 +229,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile img,
-  .categoryLinks a {
+  .tile img {
     transition: none;
   }
 

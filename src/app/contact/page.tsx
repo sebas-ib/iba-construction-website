@@ -1,113 +1,75 @@
-"use client";
+import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
+import Hero from "@/components/Hero";
+import ContactForm from "./ContactForm";
 import styles from "./contact.module.css";
-import { FC, useState } from "react";
-import { useForm } from "react-hook-form";
-import { sendEmail } from "@/utils/send-email";
 
-export type FormData = {
-  name: string;
-  email: string;
-  message: string;
-  // Spam trap: hidden from people, bots tend to fill it in.
-  website?: string;
-};
+export const metadata = pageMetadata({
+  title: "Contact Us for a Quote",
+  description:
+    "Contact IBA Construction for a quote on new construction, additions, remodeling or water damage repairs in San Diego. Call (858) 527-8989 or send a message.",
+  path: "/contact",
+});
 
-const Contact: FC = () => {
-  const { register, handleSubmit, reset } = useForm<FormData>();
-  const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
-  >("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+// Phone number as people read it, e.g. (858) 527-8989
+const phoneDisplay = site.phone.replace(
+  /^\+1-(\d{3})-(\d{3})-(\d{4})$/,
+  "($1) $2-$3",
+);
 
-  const onSubmit = async (data: FormData) => {
-    setStatus("sending");
-
-    try {
-      await sendEmail(data);
-      setStatus("success");
-      reset();
-    } catch (error) {
-      console.error("Error sending email:", error);
-      setErrorMessage(
-        error instanceof Error && error.message
-          ? error.message
-          : "Something went wrong. Please try again."
-      );
-      setStatus("error");
-    }
-  };
-
+export default function Contact() {
   return (
-    <div className={styles.page}>
-      <div className={styles.leftSide}>
-        <h1>Let&apos;s Get in Touch</h1>
-        <p>
-          Whether you have a question or a project idea, feel free to drop a
-          message. We will get back to you as soon as possible!
-        </p>
-        <p>You can also reach us via email directly at:</p>
-        <a href="mailto:ibaconstruction23@gmail.com">
-          ibaconstruction23@gmail.com
-        </a>
-      </div>
+    <>
+      <Hero
+        image="/assets/pictures/kitchen2.jpeg"
+        alt="Renovated kitchen with white cabinets and a gas range"
+        title="Contact Us"
+        text="Have a question or a project in mind? We'd love to hear from you."
+      />
 
-      <form onSubmit={handleSubmit(onSubmit)} className={styles.contactForm}>
-        <div>
-          <label htmlFor="name">Name</label>
-          <input
-            type="text"
-            id="name"
-            placeholder="Your name"
-            {...register("name", { required: true })}
-          />
+      <section className="section section-shaded">
+        <div className={`container ${styles.layout}`}>
+          <div className={styles.info}>
+            <span className="eyebrow">Get in touch</span>
+            <h2 className="section-title">Let&apos;s Get in Touch</h2>
+            <p className="lead">
+              Whether you have a question or a project idea, feel free to drop a
+              message. We will get back to you as soon as possible!
+            </p>
+
+            <dl className={styles.details}>
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <a href={`tel:${site.phone.replace(/-/g, "")}`}>
+                    {phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Service area</dt>
+                <dd>
+                  {site.city}, {site.region} and surrounding communities
+                </dd>
+              </div>
+              <div>
+                <dt>License</dt>
+                <dd>#{site.license}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className={styles.formCard}>
+            <ContactForm />
+          </div>
         </div>
-
-        <div>
-          <label htmlFor="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="you@example.com"
-            {...register("email", { required: true })}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="message">Message</label>
-          <textarea
-            id="message"
-            rows={4}
-            placeholder="Type your message..."
-            {...register("message", { required: true })}
-          ></textarea>
-        </div>
-
-        <div className={styles.hpField} aria-hidden="true">
-          <label htmlFor="website">Website</label>
-          <input
-            type="text"
-            id="website"
-            tabIndex={-1}
-            autoComplete="off"
-            {...register("website")}
-          />
-        </div>
-
-        <div>
-          <button type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Submit"}
-          </button>
-        </div>
-
-        {status === "success" && (
-          <p className={styles.success}>Message sent successfully!</p>
-        )}
-        {status === "error" && (
-          <p className={styles.error}>{errorMessage}</p>
-        )}
-      </form>
-    </div>
+      </section>
+    </>
   );
-};
-
-export default Contact;
+}

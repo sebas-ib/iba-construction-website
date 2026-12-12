@@ -1,194 +1,101 @@
-.services {
-  margin-top: 10vh;
+/* Service cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-top: 10vh;
-  padding-bottom: 10vh;
-  background-color: rgb(245, 245, 245);
-}
-
-.services h1 {
-  font-size: 2.5rem;
-  padding-bottom: 3rem;
-  font-weight: 400;
-}
-
-.serviceContainer {
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
-  width: 75%;
-  gap: 3rem 3rem;
-}
-
-.serviceItem {
-  width: 500px;
-}
-
-.serviceImg {
-  width: 100%;
-  height: 600px;
-  object-fit: cover;
-  transition: transform 0.3s ease-in-out;
-}
-
-.serviceInfo h4 {
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: 500;
-  padding-top: 0.5rem;
-  margin-top: 0.5rem;
-  border-top: 1.5px solid black;
-}
-
-.serviceInfo p {
-  text-align: center;
-  font-size: 1rem;
-  color: #777;
-}
-
-.serviceImg:hover {
-  transform: scale(1.005);
-}
-
-.areaSection,
-.buildSection {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2rem;
-  padding: 5vh 10vw;
-}
-
-.areaSection .areaLeft {
-  flex: 1;
-  min-width: 300px;
-  max-width: 600px;
-  text-align: left;
-}
-
-.buildSection .areaRight {
-  flex: 1;
-  min-width: 300px;
-  max-width: auto;
-  text-align: center;
-}
-
-.areaSection .areaRight,
-.buildSection .areaLeft {
-  flex: 1;
-  min-width: 300px;
-  max-width: 600px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.areaLeft h1,
-.areaRight h1 {
-  font-size: 2rem;
-  font-weight: 400;
-  margin-bottom: 1rem;
-  color: #222;
-}
-
-.areaLeft p,
-.areaRight p {
-  font-size: 1.1rem;
-  color: #555;
-  line-height: 1.6;
-}
-
-.buildSection {
-  background-color: rgb(245, 245, 245);
-}
-
-.buildSection .contactButton a {
-  margin-top: 20px;
-  color: #ffffff;
-  font-size: large;
-  font-weight: 400;
-  padding: 12.5px 20px;
-  border-radius: 40px;
-  background-color: rgb(75, 75, 75);
+  background: #fff;
+  color: inherit;
   text-decoration: none;
-  display: inline-block;
+  border: 1px solid var(--line);
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
-.buildSection .contactButton a:hover {
-  background-color: rgb(125, 125, 125);
+.card:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
 }
 
-.areaRight img,
-.buildSection .areaLeft img {
-  width: 100%;
-  height: auto;
-  max-width: 100%;
+.card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.cardImage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.cardImage img {
   object-fit: cover;
 }
 
-/* Responsive Design */
-@media (max-width: 900px) {
-  .areaSection {
-    flex-direction: column;
-    text-align: center;
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.cardBody h3 {
+  font-size: var(--h3);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.cardBody p {
+  color: var(--text);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.more {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.actions {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.splitText {
+  margin-top: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
   }
 
-  .areaLeft,
-  .areaRight {
-    max-width: 100%;
+  .cardImage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
   }
 
-  .areaRight {
-    height: auto;
-  }
-
-  .areaLeft h1 {
-    font-size: 1.75rem;
-  }
-
-  .areaLeft p {
-    font-size: 1rem;
-  }
-
-  .areaRight img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .serviceImg {
-    width: 100%;
-    height: auto;
-    max-height: 500px;
-    object-fit: contain;
-    transition: transform 0.3s ease-in-out;
-  }
-
-  .buildSection {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .buildSection .areaLeft img {
-    width: 100%;
-    height: auto;
-    max-height: 300px;
-    object-fit: cover;
-    margin-bottom: 1rem;
-  }
-
-  .buildSection .areaRight h1 {
-    font-size: 1.5rem;
-  }
-
-  .buildSection .areaRight p {
-    font-size: 1rem;
-  }
-
-  .buildSection .contactButton a {
-    font-size: 1rem;
-    padding: 10px 16px;
+  .card:hover {
+    transform: none;
   }
 }
