@@ -49,7 +49,9 @@ function Navbar() {
 
       <div className={styles.navRight}>
         <div className={styles.contactButton}>
-          <Link href="/contact">CONTACT</Link>
+          <Link href="/contact" className="btn btn-small">
+            Contact
+          </Link>
         </div>
 
         {/* Hamburger Menu */}

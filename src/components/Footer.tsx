@@ -9,19 +9,24 @@ function Footer() {
       <div className={styles["footer-container"]}>
         {/* Business Info */}
         <div className={styles["footer-section"]}>
-          <p>IBA Construction</p>
+          <p className={styles["footer-name"]}>IBA Construction</p>
           <p>
-            <a href="tel:+18585278989">(858) 527-8989</a> |{" "}
-            <a href="mailto:ibaconstruction23@gmail.com">
-              ibaconstruction23@gmail.com
-            </a>
+            Licensed general contractor serving {site.city} and surrounding
+            communities.
           </p>
-          <p>License #1092544</p>
+          <p>
+            <a href="tel:+18585278989">(858) 527-8989</a>
+          </p>
+          <p>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <p>License #{site.license}</p>
         </div>
 
         {/* Quick Links */}
         <div className={styles["footer-section"]}>
-          <nav className={styles["nav-links"]}>
+          <span className={styles["footer-heading"]}>Pages</span>
+          <nav className={styles["nav-links"]} aria-label="Footer">
             {navLinks.map(({ href, label }) => (
               <Link key={href} href={href}>
                 {label}
@@ -32,10 +37,8 @@ function Footer() {
 
         {/* Social Media */}
         <div className={styles["footer-section"]}>
-          <a
-            href={site.instagram}
-            aria-label="Instagram"
-          >
+          <span className={styles["footer-heading"]}>Follow us</span>
+          <a href={site.instagram} aria-label="Instagram">
             Instagram
           </a>
         </div>
@@ -46,9 +49,8 @@ function Footer() {
         <p>
           © {new Date().getFullYear()} IBA Construction. All rights reserved.
         </p>
-        <nav className={styles["nav-links"]}>
+        <nav className={styles["legal-links"]} aria-label="Legal">
           <Link href="/privacy-policy">Privacy Policy</Link>
-          <span aria-hidden="true">|</span>
           <Link href="/terms">Terms of Service</Link>
         </nav>
       </div>

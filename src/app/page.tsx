@@ -1,9 +1,12 @@
 import styles from "./home.module.css";
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
-import Hero from "@/components/Hero";
-import { services } from "@/lib/services";
 import Link from "next/link";
+import Hero from "@/components/Hero";
+import SectionHeading from "@/components/SectionHeading";
+import MediaSplit from "@/components/MediaSplit";
+import ContactCTA from "@/components/ContactCTA";
+import { services } from "@/lib/services";
 
 export const metadata = pageMetadata({
   title: "IBA Construction | General Contractor in San Diego",
@@ -15,74 +18,75 @@ export const metadata = pageMetadata({
 
 export default function Home() {
   return (
-    <div>
+    <>
       <Hero
+        size="large"
         image="/assets/pictures/living_room.jpg"
-        alt="Living room"
+        alt="Living room with exposed wood ceiling beams and a brick fireplace"
         title="Excellence in Every Build"
         text="Innovative designs, meticulous craftsmanship, and unmatched quality."
       />
 
-      <div className={styles.services}>
-        <h4>What We Do?</h4>
-        <h1>Our Services</h1>
-
-        <div className={styles.serviceContainer}>
-          {services.map((service) => (
-            <div className={styles.serviceItem} key={service.id}>
-              <Image
-                src={service.homeImage.src}
-                alt={service.homeImage.alt}
-                className={styles.serviceImg}
-                width={1200}
-                height={800}
-              />
-              <div className={styles.serviceInfo}>
-                <h4>{service.title}</h4>
-                <p>{service.summary}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={styles.areaSection}>
-        <div className={styles.areaLeft}>
-          <h1>Our Service Area</h1>
-          <p>
-            IBA Construction is a trusted, licensed, and insured general
-            contractor dedicated to transforming homes with expert renovations
-            and remodeling. Based in San Diego, we proudly serve the city and
-            surrounding communities, delivering quality craftsmanship and
-            personalized service tailored to each project.
-          </p>
-        </div>
-
-        <div className={styles.areaRight}>
-          <Image
-            src="/assets/pictures/san-diego.jpg"
-            alt="san diego skyline"
-            className={styles.serviceImg}
-            width={1200}
-            height={800}
-          />
-        </div>
-      </div>
-
-      <div className={styles.buildSection}>
-        <div className={styles.areaRight}>
-          <h1>Ready to Build With Us?</h1>
-          <p>
-            Every great project starts with an idea. Whether you&apos;re
-            building a new home, expanding your space, or creating something
-            entirely unique, we&apos;re here to turn your vision into reality.
-            Let&apos;s build something incredible together.
-          </p>
-          <div className={styles.contactButton}>
-            <Link href="/contact">Contact</Link>
+      <section className="section section-shaded">
+        <div className="container">
+          <SectionHeading eyebrow="What we do" title="Our Services" />
+          <div className={styles.cards}>
+            {services.map((service) => (
+              <Link
+                href={`/services#${service.id}`}
+                className={styles.card}
+                key={service.id}
+              >
+                <div className={styles.cardImage}>
+                  <Image
+                    src={service.homeImage.src}
+                    alt={service.homeImage.alt}
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 300px"
+                  />
+                </div>
+                <div className={styles.cardBody}>
+                  <h3>{service.title}</h3>
+                  <p>{service.summary}</p>
+                  <span className={styles.more}>Learn more →</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className={styles.actions}>
+            <Link href="/services" className="btn btn-outline">
+              View all services
+            </Link>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <MediaSplit
+            image={{
+              src: "/assets/pictures/san-diego.jpg",
+              alt: "San Diego skyline across the bay at sunset",
+            }}
+          >
+            <span className="eyebrow">Where we work</span>
+            <h2 className="section-title">Our Service Area</h2>
+            <p className={styles.splitText}>
+              IBA Construction is a trusted, licensed, and insured general
+              contractor dedicated to transforming homes with expert renovations
+              and remodeling. Based in San Diego, we proudly serve the city and
+              surrounding communities, delivering quality craftsmanship and
+              personalized service tailored to each project.
+            </p>
+          </MediaSplit>
+        </div>
+      </section>
+
+      <ContactCTA
+        title="Ready to Build With Us?"
+        text="Every great project starts with an idea. Whether you're building a new home, expanding your space, or creating something entirely unique, we're here to turn your vision into reality. Let's build something incredible together."
+        buttonLabel="Contact Us"
+      />
+    </>
   );
 }

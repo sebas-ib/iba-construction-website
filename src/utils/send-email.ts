@@ -1,4 +1,4 @@
-import { FormData } from "@/app/contact/page";
+import type { FormData } from "@/app/contact/ContactForm";
 
 // Sends the contact form to the API route. Resolves only when the server
 // confirms the email was sent; otherwise throws with the server's message.
